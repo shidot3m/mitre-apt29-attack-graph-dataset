@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "dataset": "mitre_apt29_env",
+    "source": "https://github.com/scottbrumley/mitre-eval-apt29/tree/8c6f9735830b0f9c2376c515b6ca3215a3610c4d",
+    "description": "Публичная репликация корпоративного окружения MITRE ATT&CK Evaluations (APT29)",
+    "networks": {
+      "snet-attacker": "192.168.0.0/24",
+      "snet-branches": "10.0.1.0/24",
+      "snet-corporate-warehouse": "10.0.0.0/24"
+    },
+    "topology_status": "хосты/IP/подсети/ОС из Terraform; межсегментные связи и порты реконструированы",
+    "criticality_status": "экспертная оценка по ролям хостов"
+  },
+  "assets": [
+    {
+      "id": "nashua",
+      "segment": "snet-branches",
+      "ip": "10.0.1.6",
+      "criticality": 4,
+      "services": [
+        {
+          "cpe": "o:microsoft:windows_10_22h2",
+          "version": "22H2",
+          "port": 445
+        },
+        {
+          "cpe": "o:microsoft:windows_10_22h2",
+          "version": "22H2",
+          "port": 3389
+        }
+      ]
+    },
+    {
+      "id": "newyork",
+      "segment": "snet-corporate-warehouse",
+      "ip": "10.0.0.4",
+      "criticality": 10,
+      "services": [
+        {
+          "cpe": "o:microsoft:windows_server_2019",
+          "version": "2019",
+          "port": 445
+        },
+        {
+          "cpe": "o:microsoft:windows_server_2019",
+          "version": "2019",
+          "port": 3389
+        }
+      ]
+    },
+    {
+      "id": "redirector",
+      "segment": "snet-attacker",
+      "ip": "192.168.0.5",
+      "criticality": 2,
+      "services": [
+        {
+          "cpe": "o:canonical:ubuntu_linux",
+          "version": "22.04",
+          "port": 22
+        },
+        {
+          "cpe": "o:canonical:ubuntu_linux",
+          "version": "22.04",
+          "port": 443
+        }
+      ]
+    },
+    {
+      "id": "scranton",
+      "segment": "snet-branches",
+      "ip": "10.0.1.4",
+      "criticality": 6,
+      "services": [
+        {
+          "cpe": "o:microsoft:windows_10_22h2",
+          "version": "22H2",
+          "port": 445
+        },
+        {
+          "cpe": "o:microsoft:windows_10_22h2",
+          "version": "22H2",
+          "port": 3389
+        }
+      ]
+    },
+    {
+      "id": "teamserver",
+      "segment": "snet-attacker",
+      "ip": "192.168.0.4",
+      "criticality": 2,
+      "services": [
+        {
+          "cpe": "o:canonical:ubuntu_linux",
+          "version": "22.04",
+          "port": 22
+        },
+        {
+          "cpe": "o:canonical:ubuntu_linux",
+          "version": "22.04",
+          "port": 443
+        }
+      ]
+    },
+    {
+      "id": "utica",
+      "segment": "snet-branches",
+      "ip": "10.0.1.5",
+      "criticality": 5,
+      "services": [
+        {
+          "cpe": "o:microsoft:windows_10_22h2",
+          "version": "22H2",
+          "port": 445
+        },
+        {
+          "cpe": "o:microsoft:windows_10_22h2",
+          "version": "22H2",
+          "port": 3389
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "internet",
+      "to": "redirector",
+      "port": 443
+    },
+    {
+      "from": "internet",
+      "to": "teamserver",
+      "port": 443
+    },
+    {
+      "from": "redirector",
+      "to": "newyork",
+      "port": 445
+    },
+    {
+      "from": "teamserver",
+      "to": "newyork",
+      "port": 3389
+    },
+    {
+      "from": "newyork",
+      "to": "nashua",
+      "port": 445
+    },
+    {
+      "from": "newyork",
+      "to": "scranton",
+      "port": 445
+    },
+    {
+      "from": "newyork",
+      "to": "utica",
+      "port": 445
+    },
+    {
+      "from": "nashua",
+      "to": "newyork",
+      "port": 445
+    },
+    {
+      "from": "scranton",
+      "to": "newyork",
+      "port": 445
+    },
+    {
+      "from": "nashua",
+      "to": "scranton",
+      "port": 445
+    },
+    {
+      "from": "scranton",
+      "to": "utica",
+      "port": 445
+    },
+    {
+      "from": "utica",
+      "to": "nashua",
+      "port": 445
+    }
+  ],
+  "access": []
+}
